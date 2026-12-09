@@ -12,6 +12,9 @@ playwright-report/
 blob-report/
 .playwright/
 
+# Output of pnpm screenshots:mobile
+screenshots/
+
 # Local environment files and release archives
 .env
 release/
