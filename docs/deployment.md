@@ -82,5 +82,5 @@ the files already in `dist`.
 ## Retired static site
 
 The root static site and its development tooling were removed after cutover. Its pre-removal
-source is recoverable from the `legacy-static-site-pre-70` tag; permanent URL redirects remain
+source is recoverable from the `legacy-static-site-pre-70-org-develop` tag; permanent URL redirects remain
 in `apps/web/public/_redirects`.

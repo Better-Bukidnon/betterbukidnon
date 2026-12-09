@@ -17,7 +17,7 @@ the merged code on `develop` as the source of truth; an open pull request is not
 deployed application until merged and deployed.
 
 The user-facing routes have been migrated and the retired static source is archived at
-`legacy-static-site-pre-70`.
+`legacy-static-site-pre-70-org-develop`.
 
 Current migration goals:
 
@@ -77,7 +77,7 @@ wrangler.jsonc                Cloudflare static asset directory and environment 
 ```
 
 The root contains the application source, content and data only. The pre-cleanup static site is
-recoverable from the `legacy-static-site-pre-70` tag; see [the archive record](cutover-readiness.md).
+recoverable from the `legacy-static-site-pre-70-org-develop` tag; see [the archive record](cutover-readiness.md).
 
 ## App structure
 
@@ -238,7 +238,7 @@ before changing those settings. Building does not publish or deploy the site.
 ## Retired static site
 
 The former root HTML site was removed after cutover. The annotated
-`legacy-static-site-pre-70` tag preserves its pre-removal state. It is not a production runtime;
+`legacy-static-site-pre-70-org-develop` tag preserves its pre-removal state. It is not a production runtime;
 the app's permanent redirects and barangay query compatibility route remain under `apps/web`.
 
 ## Architecture decisions

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual parity review</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;margin:24px;color:#172033;background:#f5f7fa}
+  h1{margin:0 0 8px}h2{font-size:1.1rem}.capture{padding:20px;margin:20px 0;background:white;border:1px solid #dce2ea;border-radius:12px}
+  small{font-weight:400;color:#526174;margin-left:8px}label{display:flex;align-items:center;gap:10px;margin:8px 0}
+  input{width:220px}.pair{position:relative;display:inline-block;max-width:100%;line-height:0;background:#ddd}
+  .pair img{display:block;width:auto;max-width:100%;height:auto}.pair .overlay{position:absolute;inset:0;opacity:.5}
+  p{font-size:.85rem;margin-bottom:0}a{color:#0032a0}
+</style>
+<h1>Visual parity review</h1>
+<p>Compare the legacy capture with the app capture. Use the slider to fade the app over the legacy image.
+  Dynamic data and external map tiles can vary between captures.</p>
+
+        <section class="capture">
+          <h2>/projects <small>en · 375px</small></h2>
+          <h3>Viewport</h3>
+          <label>App opacity <input type="range" min="0" max="100" value="50" data-overlay="viewport-0"></label>
+          <div class="pair" id="viewport-0">
+            <img src="projects-en-375-legacy-top.png" alt="Legacy /projects at 375px, viewport">
+            <img class="overlay" src="projects-en-375-app-top.png" alt="Migrated app /projects at 375px, viewport">
+          </div>
+          <h3>Full page</h3>
+          <label>App opacity <input type="range" min="0" max="100" value="50" data-overlay="full-0"></label>
+          <div class="pair" id="full-0">
+            <img src="projects-en-375-legacy-full.png" alt="Legacy /projects at 375px">
+            <img class="overlay" src="projects-en-375-app-full.png" alt="Migrated app /projects at 375px">
+          </div>
+          <p><a href="projects-en-375-legacy-full.png">Legacy full page</a> · <a href="projects-en-375-app-full.png">App full page</a></p>
+        </section>
+<script>
+  document.querySelectorAll('[data-overlay]').forEach((slider)=>slider.addEventListener('input',()=>{
+    document.querySelector('#'+slider.dataset.overlay+' .overlay').style.opacity=slider.value/100
+  }))
+</script>
+</html>

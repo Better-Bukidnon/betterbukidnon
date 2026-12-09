@@ -157,17 +157,20 @@ Technical correctness alone does not guarantee acceptance, particularly when a c
 Before opening a Pull Request against `develop`, run the automated checks locally:
 
 ```bash
-pnpm chrome:check   # Verify shared header, footer, and hotline bar across all pages
-pnpm validate       # Validate JSON schemas, PSGC uniqueness, LGU-barangay links, and local assets
-pnpm test:chrome    # Run Playwright route smoke tests, directory filters, and responsive checks
+pnpm web:check                               # Formatting, lint, and TypeScript checks
+pnpm web:test                                # App unit and content tests
+pnpm build                                   # Prerender the site into apps/web/dist/client
+pnpm validate                                # JSON schemas, PSGC uniqueness, LGU-barangay links, seal files
+pnpm seo:check                               # Sitemap, robots, and metadata checks on the build
+pnpm exec playwright install chromium        # Once, before the first browser test run
+pnpm web:e2e                                 # Playwright browser tests against the build
 ```
 
 Manual checks for content, accessibility, and translations:
 
 - **Source Verification:** Confirm new officials, contacts, and statistics follow [docs/source-verification.md](docs/source-verification.md) and never present historical or unconfirmed records as current.
-- **Accessibility:** Verify keyboard navigation, focus states, semantic landmarks, and `alt` attributes (see `tests/volunteer-modal.a11y.spec.js` and `accessibility/`).
-- **Translations:** Ensure any new `data-i18n` keys exist in `en`, `fil`, and `ceb` in `assets/js/translations.js` (see [docs/translations.md](docs/translations.md)).
-
+- **Accessibility:** Verify keyboard navigation, focus states, semantic landmarks, and `alt` attributes.
+- **Translations:** Ensure any new message keys exist in `en`, `fil`, and `ceb` in `apps/web/messages/` (see [docs/translations.md](docs/translations.md)).
 
 ## Community
 

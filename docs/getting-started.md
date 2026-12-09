@@ -42,6 +42,9 @@ routes.
 | `pnpm web:check`     | Run app formatting, lint, and TypeScript checks       |
 | `pnpm web:test`      | Run the app's unit and content tests                  |
 | `pnpm web:build`     | Build, prerender, and generate the service worker     |
+| `pnpm web:e2e`       | Run Playwright browser tests against the build        |
+| `pnpm validate`      | Validate the JSON datasets and seal files             |
+| `pnpm seo:check`     | Check the built sitemap, robots, and page metadata    |
 | `pnpm build`         | Production build entry point                          |
 | `pnpm version:check` | Print current project version without changing it     |
 | `pnpm lighthouse`    | Run Lighthouse CI against a running `pnpm serve:dist` |
@@ -64,6 +67,15 @@ See [architecture.md](architecture.md), [content-guide.md](content-guide.md), an
 
 ## Tests and checks
 
+Browser tests run against the production build. Install Chromium once, then build and run them:
+
+```bash
+pnpm exec playwright install chromium
+pnpm build
+pnpm web:e2e
+```
+
+GitHub Actions runs the same checks on pull requests (`.github/workflows/ci.yml`).
 GitHub Actions runs Lighthouse CI on pushes and pull requests to `main`
 (`.github/workflows/lighthouse.yml`). Accessibility must score 90 or more.
 

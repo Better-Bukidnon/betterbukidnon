@@ -3,10 +3,14 @@
 The retired root static site is preserved by the annotated Git tag
 `legacy-static-site-pre-70-org-develop`, which points to commit
 `495a0efb9da0bcee9c42696c4ba220e88c3f0034` (the state immediately before issue #70 cleanup).
-After merging this change, publish the tag with:
+Create and publish it to the organization repository before merging the cleanup. Push to the
+organization remote explicitly; `origin` may be a fork.
 
 ```bash
-git push origin legacy-static-site-pre-70-org-develop
+git tag -a legacy-static-site-pre-70-org-develop 495a0efb9da0bcee9c42696c4ba220e88c3f0034 \
+  -m "Legacy static site before issue #70 cleanup"
+git push https://github.com/Better-Bukidnon/betterbukidnon.git legacy-static-site-pre-70-org-develop
+git rev-parse legacy-static-site-pre-70-org-develop^{commit}  # 495a0efb9da0bcee9c42696c4ba220e88c3f0034
 ```
 
 Use `git switch --detach legacy-static-site-pre-70-org-develop` to inspect or recover the former HTML,

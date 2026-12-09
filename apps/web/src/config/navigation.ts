@@ -22,7 +22,7 @@ const service = (label: Message, category: string): InternalNavLink => ({
   link: linkOptions({ to: '/services/$category', params: { category } }),
 })
 
-// Same items and order as the legacy scripts/chrome/header.html.
+// Same items and order as the legacy static site header.
 export const primaryNavigation: readonly NavItem[] = [
   { label: m.nav_home, sections: [''], link: linkOptions({ to: '/' }) },
   {
@@ -42,18 +42,7 @@ export const primaryNavigation: readonly NavItem[] = [
       service(m.nav_environment, 'environment'),
     ],
   },
-  {
-    label: m.nav_government,
-    sections: ['government', 'lgus', 'barangays'],
-    link: linkOptions({ to: '/government' }),
-    children: [
-      { label: m.dir_lgus, link: linkOptions({ to: '/lgus' }) },
-      {
-        label: m.dir_barangays,
-        link: linkOptions({ to: '/barangays', search: { lgu: undefined } }),
-      },
-    ],
-  },
+  { label: m.nav_government, sections: ['government'], link: linkOptions({ to: '/government' }) },
   { label: m.nav_statistics, sections: ['statistics'], link: linkOptions({ to: '/statistics' }) },
   {
     label: m.nav_legislative,
