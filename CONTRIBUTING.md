@@ -9,8 +9,7 @@ how to update content and translations, and how it is deployed.
 
 ### Prerequisites
 
-- Node.js 20 or higher and npm
-- Python 3 (for the local development server)
+- Node.js version supported by `package.json` and pnpm
 - Git
 
 ### Setup
@@ -18,12 +17,13 @@ how to update content and translations, and how it is deployed.
 ```bash
 git clone https://github.com/Better-Bukidnon/betterbukidnon.git
 cd betterbukidnon
-npm install
-npm run dev
+corepack enable
+pnpm install
+pnpm web:dev
 ```
 
-Open http://localhost:8000 in your browser. See [docs/getting-started.md](docs/getting-started.md)
-for the full workflow, including the React app in `react-app/` and the production build.
+Open the local URL printed by Vite. See [docs/getting-started.md](docs/getting-started.md)
+for checks, builds, and local development.
 
 ## How to Contribute
 
@@ -97,25 +97,13 @@ Types:
 
 ## Code Guidelines
 
-### HTML
+### Frontend
 
-- Use semantic HTML5 elements
-- Include proper ARIA labels for accessibility
-- Validate HTML before submitting
-
-### CSS
-
-- Follow existing naming conventions
-- Use CSS custom properties (variables)
-- Ensure responsive design
-- Test on mobile devices
-
-### JavaScript
-
-- Keep vanilla JS (no frameworks unless approved)
-- Use meaningful variable and function names
-- Add comments for complex logic
-- Avoid global variables
+- Build application routes in `apps/web` with React and TypeScript.
+- Use Tailwind CSS and the existing shared layout and UI components.
+- Preserve the existing app's visual language by using its shared tokens, layout components and
+  responsive conventions.
+- Use the repository's pnpm and Vite+ commands; do not add a second package manager.
 
 ### Accessibility
 
@@ -169,17 +157,20 @@ Technical correctness alone does not guarantee acceptance, particularly when a c
 Before opening a Pull Request against `develop`, run the automated checks locally:
 
 ```bash
-npm run chrome:check   # Verify shared header, footer, and hotline bar across all pages
-npm run validate       # Validate JSON schemas, PSGC uniqueness, LGU-barangay links, and local assets
-npm run test:chrome    # Run Playwright route smoke tests, directory filters, and responsive checks
+pnpm web:check                               # Formatting, lint, and TypeScript checks
+pnpm web:test                                # App unit and content tests
+pnpm build                                   # Prerender the site into apps/web/dist/client
+pnpm validate                                # JSON schemas, PSGC uniqueness, LGU-barangay links, seal files
+pnpm seo:check                               # Sitemap, robots, and metadata checks on the build
+pnpm exec playwright install chromium        # Once, before the first browser test run
+pnpm web:e2e                                 # Playwright browser tests against the build
 ```
 
 Manual checks for content, accessibility, and translations:
 
 - **Source Verification:** Confirm new officials, contacts, and statistics follow [docs/source-verification.md](docs/source-verification.md) and never present historical or unconfirmed records as current.
-- **Accessibility:** Verify keyboard navigation, focus states, semantic landmarks, and `alt` attributes (see `tests/volunteer-modal.a11y.spec.js` and `accessibility/`).
-- **Translations:** Ensure any new `data-i18n` keys exist in `en`, `fil`, and `ceb` in `assets/js/translations.js` (see [docs/translations.md](docs/translations.md)).
-
+- **Accessibility:** Verify keyboard navigation, focus states, semantic landmarks, and `alt` attributes.
+- **Translations:** Ensure any new message keys exist in `en`, `fil`, and `ceb` in `apps/web/messages/` (see [docs/translations.md](docs/translations.md)).
 
 ## Community
 

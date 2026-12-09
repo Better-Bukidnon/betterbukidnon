@@ -7,13 +7,13 @@
  *  - Canonical LGU dataset (22 LGUs, unique PSGC codes/slugs, valid seals, source metadata)
  *  - Barangay dataset (464 barangays, unique PSGC codes/slugs, valid parent LGU links, counts)
  *  - Contact directory dataset (unique IDs, valid categories/levels, verification metadata)
- *  - Internal HTML links and local asset references (images, CSS, JS)
+ *  - Seal images exist where the app serves them (apps/web/public/images/seals)
  */
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const fs = require('fs');
-const path = require('path');
-
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const VALID_STATUSES = new Set([
@@ -24,34 +24,20 @@ const VALID_STATUSES = new Set([
   'disputed',
 ]);
 const ALLOWED_IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.svg', '.webp', '.ico']);
-const SKIP_DIRS = new Set([
-  'node_modules',
-  'dist',
-  '.next',
-  'out',
-  'public',
-  'src',
-  'react-app',
-  'docs',
-  'admin',
-  'scripts',
-  'tests',
-  'test-results',
-  'playwright-report',
-  'screenshots',
-  '.git',
-  '.claude',
-  '.wrangler',
-]);
-const DATA_ONLY = process.argv.includes('--data-only');
+const SEALS_DIR = path.join(ROOT, 'apps', 'web', 'public', 'images', 'seals');
 
-function resolveAssetPath(relAssetPath) {
-  const cleanRel = relAssetPath.replace(/^\/+/, '');
-  const rootCandidate = path.join(ROOT, cleanRel);
-  if (fs.existsSync(rootCandidate)) return rootCandidate;
-  const publicCandidate = path.join(ROOT, 'public', cleanRel);
-  if (fs.existsSync(publicCandidate)) return publicCandidate;
-  return rootCandidate;
+// The app renders every seal from /images/seals/<basename> (see features/directories).
+function checkSeal(seal, ctx) {
+  if (!seal || !seal.path) return;
+  const ext = path.extname(seal.path).toLowerCase();
+  if (!ALLOWED_IMAGE_EXTS.has(ext)) {
+    err(`${ctx}: unsupported seal image format "${ext}" (${seal.path})`);
+  }
+  if (!fs.existsSync(path.join(SEALS_DIR, path.basename(seal.path)))) {
+    err(
+      `${ctx}: seal "${seal.path}" has no file at apps/web/public/images/seals/${path.basename(seal.path)}`
+    );
+  }
 }
 
 const errors = [];
@@ -119,7 +105,9 @@ function validateLgusAndBarangays() {
 
   const lgus = lguDoc.lgus;
   if (!Array.isArray(lgus) || lgus.length !== 22) {
-    err(`data/lgus.json: expected 22 LGUs, found ${Array.isArray(lgus) ? lgus.length : 'non-array'}`);
+    err(
+      `data/lgus.json: expected 22 LGUs, found ${Array.isArray(lgus) ? lgus.length : 'non-array'}`
+    );
     return;
   }
 
@@ -159,16 +147,7 @@ function validateLgusAndBarangays() {
       lguBySlug.set(lgu.slug, lgu);
     }
 
-    if (lgu.seal && lgu.seal.status === 'verified' && lgu.seal.path) {
-      const sealFull = resolveAssetPath(lgu.seal.path);
-      const ext = path.extname(lgu.seal.path).toLowerCase();
-      if (!ALLOWED_IMAGE_EXTS.has(ext)) {
-        err(`${ctx}: unsupported seal image format "${ext}" (${lgu.seal.path})`);
-      }
-      if (!fs.existsSync(sealFull)) {
-        err(`${ctx}: missing seal image file "${lgu.seal.path}"`);
-      }
-    }
+    if (lgu.seal && lgu.seal.status === 'verified') checkSeal(lgu.seal, ctx);
 
     for (const role of ['mayor', 'vice_mayor']) {
       const official = lgu.leadership && lgu.leadership[role];
@@ -181,7 +160,10 @@ function validateLgusAndBarangays() {
       }
       if (official.status === 'verified') {
         const srcUrl = official.source_url || '';
-        if (!srcUrl.includes('.gov.ph') || /^https?:\/\/(www\.)?comelec\.gov\.ph\/?$/i.test(srcUrl)) {
+        if (
+          !srcUrl.includes('.gov.ph') ||
+          /^https?:\/\/(www\.)?comelec\.gov\.ph\/?$/i.test(srcUrl)
+        ) {
           err(
             `${ctx}: leadership.${role} ("${official.name}") is marked "verified" without a specific official .gov.ph source_url (${srcUrl})`
           );
@@ -231,6 +213,7 @@ function validateLgusAndBarangays() {
       err(`${ctx}: lgu_slug "${b.lgu_slug}" does not match parent LGU slug "${parent.slug}"`);
     }
 
+    checkSeal(b.seal, ctx);
     countByLgu.set(b.lgu_slug, (countByLgu.get(b.lgu_slug) || 0) + 1);
     validateSources(b.sources, ctx);
   }
@@ -286,72 +269,9 @@ function validateContacts() {
   }
 }
 
-function findHtmlPages(dir, out = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) findHtmlPages(path.join(dir, entry.name), out);
-    } else if (entry.name.endsWith('.html')) {
-      out.push(path.join(dir, entry.name));
-    }
-  }
-  return out;
-}
-
-function validateHtmlAssetsAndLinks() {
-  const pages = findHtmlPages(ROOT);
-  const attrRe = /\b(?:href|src)="([^"]+)"/g;
-
-  for (const pagePath of pages) {
-    const relPage = path.relative(ROOT, pagePath);
-    const html = fs.readFileSync(pagePath, 'utf8');
-    let match;
-    while ((match = attrRe.exec(html)) !== null) {
-      const target = match[1].trim();
-      if (
-        !target ||
-        target.startsWith('#') ||
-        target.startsWith('http://') ||
-        target.startsWith('https://') ||
-        target.startsWith('mailto:') ||
-        target.startsWith('tel:') ||
-        target.startsWith('data:') ||
-        target.startsWith('javascript:') ||
-        target.includes('{{')
-      ) {
-        continue;
-      }
-
-      const cleanTarget = target.split('#')[0].split('?')[0];
-      if (!cleanTarget) continue;
-
-      // Special exception: /services/health is built by Next.js in dist/
-      if (cleanTarget.endsWith('/services/health') || cleanTarget === 'services/health') continue;
-
-      const resolved = cleanTarget.startsWith('/')
-        ? path.join(ROOT, cleanTarget.slice(1))
-        : path.resolve(path.dirname(pagePath), cleanTarget);
-
-      if (cleanTarget.endsWith('/')) {
-        if (!fs.existsSync(path.join(resolved, 'index.html'))) {
-          err(`${relPage}: broken directory reference "${target}" (missing index.html)`);
-        }
-      } else {
-        if (!fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
-          err(
-            `${relPage}: broken or extensionless local reference "${target}" (must include .html or trailing /)`
-          );
-        }
-      }
-    }
-  }
-}
-
 validateAllJsonFiles();
 validateLgusAndBarangays();
 validateContacts();
-if (!DATA_ONLY && fs.existsSync(path.join(ROOT, 'index.html'))) {
-  validateHtmlAssetsAndLinks();
-}
 
 if (warnings.length > 0) {
   console.warn(`Warnings (${warnings.length}):`);
