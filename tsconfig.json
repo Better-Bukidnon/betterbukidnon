@@ -7,5 +7,5 @@
     "skipLibCheck": true,
     "types": ["node", "@playwright/test"]
   },
-  "include": ["playwright.config.ts", "scripts/**/*.ts", "tests/**/*.ts", "tests/**/*.d.ts"]
+  "include": ["playwright.web.config.ts", "scripts/**/*.ts", "tests/**/*.ts", "tests/**/*.d.ts"]
 }

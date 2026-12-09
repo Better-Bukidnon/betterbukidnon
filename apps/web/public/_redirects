@@ -1,5 +1,7 @@
 # Legacy static-site URLs (*.html) -> the app's clean URLs. Generated once from the legacy pages.
 /accessibility/index.html /accessibility 301
+/barangays/index.html /barangays 301
+/barangays/profile/index.html /barangays/profile 301
 /admin/news-editor.html /admin/news-editor 301
 /budget/index.html /budget 301
 /contact/index.html /contact 301
@@ -11,7 +13,6 @@
 /legislative/ordinance-framework.html /legislative/ordinance-framework 301
 /legislative/resolution-framework.html /legislative/resolution-framework 301
 /news/index.html /news 301
-/offline.html /offline 301
 /privacy/index.html /privacy 301
 /projects/index.html /projects 301
 /service-details/birth-certificate.html /service-details/birth-certificate 301
@@ -46,3 +47,12 @@
 /sitemap/index.html /sitemap 301
 /statistics/index.html /statistics 301
 /terms/index.html /terms 301
+/lgus/index.html /lgus 301
+/lgus/:slug/index.html /lgus/:slug 301
+
+# Legacy absolute asset URLs still cached by social previews and search engines.
+/assets/images/banners/opengraph.png /og/default.png 301
+/assets/images/logo/favicon.ico /favicon.ico 301
+/assets/images/logo/favicon.svg /favicon.svg 301
+/assets/images/seals/barangays/* /images/seals/:splat 301
+/assets/images/seals/* /images/seals/:splat 301

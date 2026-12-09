@@ -22,7 +22,7 @@ const service = (label: Message, category: string): InternalNavLink => ({
   link: linkOptions({ to: '/services/$category', params: { category } }),
 })
 
-// Same items and order as the legacy scripts/chrome/header.html.
+// Same items and order as the legacy static site header.
 export const primaryNavigation: readonly NavItem[] = [
   { label: m.nav_home, sections: [''], link: linkOptions({ to: '/' }) },
   {
