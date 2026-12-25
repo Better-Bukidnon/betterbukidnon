@@ -35,5 +35,8 @@ export function LazyChart<T extends ChartType>({
       }
     },
   })
-  return <canvas ref={ref} role={label ? 'img' : undefined} aria-label={label} />
+  // Until it is drawn, a canvas is 300px wide, too wide for its card on a 320px screen.
+  return (
+    <canvas ref={ref} role={label ? 'img' : undefined} aria-label={label} className="max-w-full" />
+  )
 }

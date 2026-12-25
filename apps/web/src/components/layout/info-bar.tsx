@@ -117,7 +117,7 @@ export function InfoBar() {
       className="bg-info-bar py-1.5 text-[0.6875rem] font-normal tracking-[0.01em] text-white"
     >
       <div className="container-site">
-        <div className="flex flex-wrap items-center justify-end gap-6 max-xl:justify-center max-md:flex-nowrap max-md:gap-0">
+        <div className="flex flex-wrap items-center justify-end gap-6 max-xl:justify-center max-md:flex-nowrap max-md:gap-0 max-[400px]:flex-wrap">
           <div
             className="inline-flex items-center gap-1.25 whitespace-nowrap max-md:gap-0.75 max-sm:gap-0.5 max-sm:text-[0.625rem]"
             aria-label="Exchange rates"
@@ -143,8 +143,9 @@ export function InfoBar() {
             <span>Malaybalay</span>
             <span>{temperature === null ? '--' : Math.round(temperature)}°C</span>
           </div>
+          {/* The three groups need about 380px in one row, so small phones get the date and time below. */}
           <div
-            className={`inline-flex flex-nowrap items-center gap-1.25 whitespace-nowrap max-md:gap-0.75 max-sm:gap-0.5 max-sm:text-[0.625rem] ${divider}`}
+            className={`inline-flex flex-nowrap items-center gap-1.25 whitespace-nowrap max-md:gap-0.75 max-sm:gap-0.5 max-sm:text-[0.625rem] ${divider} max-[400px]:ml-0 max-[400px]:basis-full max-[400px]:justify-center max-[400px]:border-l-0 max-[400px]:pl-0`}
             aria-label="Philippine Date and Time"
           >
             <Icon
