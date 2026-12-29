@@ -130,10 +130,10 @@ export function BarangayDirectoryPage({
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="min-w-0">
-      <label className={fieldLabel}>{label}</label>
+    <label className="min-w-0">
+      <span className={fieldLabel}>{label}</span>
       {children}
-    </div>
+    </label>
   )
 }
 function BarangayCard({
