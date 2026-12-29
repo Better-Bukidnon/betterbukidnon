@@ -32,6 +32,19 @@ test('the service search reads the query string', async ({ page }) => {
   await expect(page.getByRole('listbox', { name: 'Search suggestions' })).toBeVisible()
 })
 
+test('the barangay directory labels focus their controls', async ({ page }) => {
+  await page.goto('/barangays')
+  for (const [role, name] of [
+    ['searchbox', 'Search Barangay Name or PSGC Code'],
+    ['combobox', 'City / Municipality'],
+    ['combobox', 'Sort by'],
+  ] as const) {
+    await page.getByText(name, { exact: true }).click()
+    await expect(page.getByRole(role, { name, exact: true })).toBeFocused()
+    if (role === 'combobox') await page.keyboard.press('Escape')
+  }
+})
+
 test('the legacy barangay directory query selects its LGU filter', async ({ page }) => {
   await page.goto('/barangays?lgu=sumilao')
   await expect(page.locator('select').nth(0)).toHaveValue('sumilao')
