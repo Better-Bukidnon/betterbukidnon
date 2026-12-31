@@ -13,6 +13,7 @@ import {
 import { PageHeader } from '@/components/layout/page-header'
 import { Icon, type IconName } from '@/components/ui/icon'
 import { SiteLink } from '@/components/ui/site-link'
+import { TableScroll } from '@/components/ui/table-scroll'
 import type { Message } from '@/lib/i18n'
 import { cn, formatNumber, telHref } from '@/lib/utils'
 import { m } from '@/paraglide/messages'
@@ -516,7 +517,7 @@ function Lgus() {
         >
           <p className={introNarrow}>{m.gov_lgus_subtitle()}</p>
         </SectionIntro>
-        <div className="overflow-x-auto">
+        <TableScroll label={m.gov_lgus_caption()}>
           <table className={dataTable}>
             <caption className="sr-only">{m.gov_lgus_caption()}</caption>
             <thead>
@@ -555,7 +556,7 @@ function Lgus() {
               </tr>
             </tfoot>
           </table>
-        </div>
+        </TableScroll>
         <p className="mt-6 text-center text-[0.875rem] text-ink-light">
           <span>{m.gov_lgus_source()}</span>{' '}
           <SiteLink href="/statistics">{m.gov_lgus_more_stats()}</SiteLink>

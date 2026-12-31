@@ -11,6 +11,7 @@ import {
 import { PageHeader } from '@/components/layout/page-header'
 import { Icon, type IconName } from '@/components/ui/icon'
 import { SiteLink } from '@/components/ui/site-link'
+import { TableScroll } from '@/components/ui/table-scroll'
 import { contactDirectory } from '@/config/contact'
 import type { Message } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -300,7 +301,7 @@ function FrameworkPage({ framework: f }: { framework: Framework }) {
 /** Legacy `.data-table`: the published records, once the data files have any. */
 function RecordsTable({ framework: f }: { framework: Framework }) {
   return (
-    <div className="overflow-x-auto">
+    <TableScroll label={f.tableCaption()}>
       <table className={cn(dataTable, 'shadow-sm')}>
         <caption className="sr-only">{f.tableCaption()}</caption>
         <thead>
@@ -326,6 +327,6 @@ function RecordsTable({ framework: f }: { framework: Framework }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   )
 }

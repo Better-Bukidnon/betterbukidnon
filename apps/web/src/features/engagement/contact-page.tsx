@@ -10,6 +10,7 @@ import {
 import { PageHeader } from '@/components/layout/page-header'
 import { Icon, type IconName } from '@/components/ui/icon'
 import { SiteLink } from '@/components/ui/site-link'
+import { TableScroll } from '@/components/ui/table-scroll'
 import { capitolDirectory, contactDirectory } from '@/config/contact'
 import { repositoryUrl, volunteerEmail } from '@/config/navigation'
 import { m } from '@/paraglide/messages'
@@ -260,7 +261,7 @@ function Directory() {
           title={m.contact_directory_title()}
           description={m.contact_directory_desc()}
         />
-        <div className="overflow-x-auto">
+        <TableScroll label={m.contact_directory_title()}>
           <table className={dataTable}>
             <caption className="sr-only">{m.contact_directory_title()}</caption>
             <thead>
@@ -288,7 +289,7 @@ function Directory() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className={'mt-4 ' + legacyNote}>
           <Icon name="exclamation-circle" /> {m.contact_directory_verify()}
         </p>

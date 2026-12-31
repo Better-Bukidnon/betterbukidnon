@@ -1,5 +1,6 @@
 import { Icon, type IconName } from '@/components/ui/icon'
 import { cn } from '@/lib/utils'
+import { TableLabel } from './table'
 
 /**
  * Legacy service-detail `.mto-section`: a 40px band, grey when `alt`, with an optional
@@ -25,7 +26,7 @@ export function Section({
     <section className={cn('py-10', alt && 'bg-surface-alt')}>
       <div className="container-site">
         {title && <SectionHeading icon={icon} title={title} intro={intro} large={large} />}
-        {children}
+        {title ? <TableLabel value={title}>{children}</TableLabel> : children}
       </div>
     </section>
   )
