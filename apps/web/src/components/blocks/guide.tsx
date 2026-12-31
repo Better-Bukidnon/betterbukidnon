@@ -3,7 +3,7 @@ import { Icon, type IconName } from '@/components/ui/icon'
 import { SiteLink } from '@/components/ui/site-link'
 import { cn } from '@/lib/utils'
 import { ListScope } from './box'
-import { TableScope } from './table'
+import { TableLabel, TableScope } from './table'
 
 /*
  * Blocks for the legacy guide layout used by Civil Registration, PDRRMD and the Provincial
@@ -178,7 +178,9 @@ export function Topic({
               '[&_a]:font-semibold [&_a]:text-primary [&_p]:mb-2.5 [&_p]:text-[0.8125rem] [&_p]:leading-[1.6] [&_p]:text-ink [&_p:last-child]:mb-0',
           )}
         >
-          <TableScope value="light">{body}</TableScope>
+          <TableLabel value={title}>
+            <TableScope value="light">{body}</TableScope>
+          </TableLabel>
         </div>
       </div>
     </div>
