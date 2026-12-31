@@ -212,6 +212,9 @@
     color: var(--color-primary-dark);
     text-decoration: underline;
   }
+  main :is(p, li) a:not(nav a, [role='button']) {
+    text-decoration: underline;
+  }
 }
 
 /* Legacy .container, including its responsive.css widths and side padding. */

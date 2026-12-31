@@ -129,7 +129,11 @@ const blocks = {
 
 export const documentComponents: MDXComponents = {
   ...blocks,
-  a: ({ href = '', children }) => <SiteLink href={href}>{children}</SiteLink>,
+  a: ({ href = '', children }) => (
+    <SiteLink href={href} className="underline">
+      {children}
+    </SiteLink>
+  ),
   ul: BulletList,
   ol: NumberedList,
   li: ListItem,
