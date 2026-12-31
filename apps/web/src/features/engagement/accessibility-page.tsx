@@ -39,7 +39,7 @@ export function AccessibilityPage() {
       <section className="section-y">
         <div className="container-site">
           <div className="mx-auto max-w-[800px]">
-            <div className="mb-8 inline-flex items-center gap-3 rounded-xl border border-success/30 bg-success/10 px-5 py-4 text-success">
+            <div className="mb-8 inline-flex items-center gap-3 rounded-xl border border-success/30 bg-success/10 px-5 py-4 text-emerald-800">
               <Icon name="check-circle-fill" className="text-[1.5rem]" />
               <div>
                 <strong className="block">WCAG 2.1 Level AA</strong>

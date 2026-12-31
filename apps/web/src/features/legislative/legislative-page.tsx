@@ -396,7 +396,7 @@ function Process() {
                       <div
                         className={cn(
                           'mb-2.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-[0.6875rem] font-bold text-white max-sm:mb-0 max-sm:mt-0.5',
-                          final ? 'bg-success' : 'bg-primary',
+                          final ? 'bg-emerald-700' : 'bg-primary',
                         )}
                       >
                         {String(i + 1).padStart(2, '0')}
