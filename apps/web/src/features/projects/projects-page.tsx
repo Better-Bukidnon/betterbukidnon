@@ -108,7 +108,7 @@ function ProjectCard({
         {project.repos.map((repo) => (
           <p
             key={repo.url}
-            className={cn('m-0 text-[0.75rem] text-[#8a9099] [overflow-wrap:anywhere]', mono)}
+            className={cn('m-0 text-[0.75rem] text-ink-light [overflow-wrap:anywhere]', mono)}
           >
             {repo.url.replace(/^https?:\/\//, '')}
           </p>
@@ -143,7 +143,7 @@ function ProjectDialog({
   onClose: () => void
 }) {
   const { name, description } = useProjectText()
-  const heading = 'mb-1.5 mt-6 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-[#8a9099]'
+  const heading = 'mb-1.5 mt-6 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-ink-light'
   const repos = project?.repos ?? []
   return (
     <dialog

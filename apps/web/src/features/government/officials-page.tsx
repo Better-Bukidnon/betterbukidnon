@@ -172,7 +172,7 @@ function MemberCard({ name, children }: { name: string; children: React.ReactNod
     <div className={memberCard}>
       <Icon name="person-badge" className="text-[3rem] text-primary" />
       <h4>{name}</h4>
-      <p className="inline-block rounded px-2 py-1 text-[0.75rem] font-semibold uppercase bg-primary-tint text-info">
+      <p className="inline-block rounded px-2 py-1 text-[0.75rem] font-semibold uppercase bg-primary-tint text-primary">
         {children}
       </p>
     </div>
